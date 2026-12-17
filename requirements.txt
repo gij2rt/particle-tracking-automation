@@ -1,0 +1,4 @@
+# Requirements for particle-tracking-automation
+
+# No external packages required; uses jarvis CLI
+# jarvis must be installed and configured separately

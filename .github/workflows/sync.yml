@@ -1,0 +1,38 @@
+name: Particle Tracking Sync
+
+# Run every Monday at 8 AM UTC
+on:
+  schedule:
+    - cron: '0 8 * * 1'
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.9'
+      
+      - name: Install jarvis CLI
+        run: |
+          curl -sSL https://get.jarvis.bosch.com/install.sh | bash
+      
+      - name: Authenticate jarvis
+        env:
+          JARVIS_TOKEN: ${{ secrets.JARVIS_TOKEN }}
+        run: |
+          jarvis auth login --token "$JARVIS_TOKEN"
+      
+      - name: Run sync
+        run: |
+          python particle_sync.py
+      
+      - name: Notify on failure
+        if: failure()
+        run: |
+          echo "Particle tracking sync failed"
+          exit 1

@@ -1,0 +1,30 @@
+# Particle Tracking Automation
+
+Automated sync of Jira particle tracking to Confluence PALMS Overview.
+
+## Files
+
+- `particle_sync.py`: Main Python script
+- `README.md`: Setup and usage
+- `requirements.txt`: Dependencies (none external)
+- `.gitignore`: Git ignore rules
+
+## Quick Start
+
+1. Clone the repo
+2. Update `particle_sync.py` with your Confluence page ID
+3. Run: `python particle_sync.py`
+4. Or schedule with Task Scheduler / cron
+
+## What it does
+
+Each run:
+1. Queries Jira for particle tracking issues
+2. Extracts PALMS ID, status, assignee, created date
+3. Groups by status (Open, In Progress, Analysis Complete, Closed)
+4. Generates Confluence HTML table
+5. Updates the PALMS Overview page
+
+## Support
+
+See README.md for details.
